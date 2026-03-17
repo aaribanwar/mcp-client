@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: mcp-client
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: mistral
+    mcp:
+      client:
+        enabled: true
+        toolcallback:
+          enabled: true
+        streamable-http:
+          connections:
+            mcp-weather-server :
+              url: http://localhost:8080/
+
+  main:
+    web-application-type: none
+
+
