@@ -14,8 +14,10 @@ spring:
           enabled: true
         streamable-http:
           connections:
-            mcp-weather-server :
+            mcp-weather-server:
               url: http://localhost:8080/
+            mcp-rag-server:
+              url: http://localhost:8081/
 
   main:
     web-application-type: none

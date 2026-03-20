@@ -46,6 +46,10 @@ public class McpClientHandlers {
                 .call()
                 .content();
 
+        logger.info("MCP SAMPLING RESPONSE: {}", llmResponse);
+        System.out.println(llmResponse);
+
+
         return McpSchema.CreateMessageResult.builder().content(new McpSchema.TextContent(llmResponse)).build();
     }
 }

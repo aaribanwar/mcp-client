@@ -6,9 +6,14 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.annotation.Order;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @SpringBootApplication
 public class McpClientApplication {
+
+    private static final Logger logger = LoggerFactory.getLogger(McpClientApplication.class);
 
     public static void main(String[] args) {
         SpringApplication.run(McpClientApplication.class, args);
@@ -21,15 +26,34 @@ public class McpClientApplication {
     }
 
     @Bean
-    CommandLineRunner runner(ChatClient chatClient, ToolCallbackProvider mcpToolProvider) {
+    @Order(1)
+    CommandLineRunner weatherRunner(ChatClient chatClient, ToolCallbackProvider mcpToolProvider) {
         return args -> {
-            String prompt = "What is the weather in Bengaluru right now?";
+            String prompt = """
+                Use the weather MCP tool to get the current temperature with context.
+                Do not answer from memory.
+               What is the weather in Bengaluru?
+                """;
             String response = chatClient.prompt(prompt)
                     .toolCallbacks(mcpToolProvider)
                     .call()
                     .content();
 
-            System.out.println(response);
+            logger.info("WEATHER RUNNER RESPONSE: {}", response);
+        };
+    }
+
+    @Bean
+    @Order(2)
+    CommandLineRunner ragVerificationRunner(ChatClient chatClient, ToolCallbackProvider mcpToolProvider) {
+        return args -> {
+            String prompt = "How can I use SSL bundles in Spring Boot?";
+            String response = chatClient.prompt(prompt)
+                    .toolCallbacks(mcpToolProvider)
+                    .call()
+                    .content();
+
+            logger.info("RAG VERIFY RUNNER RESPONSE: {}", response);
         };
     }
 
