@@ -30,9 +30,12 @@ public class McpClientApplication {
     CommandLineRunner weatherRunner(ChatClient chatClient, ToolCallbackProvider mcpToolProvider) {
         return args -> {
             String prompt = """
-                Use the weather MCP tool to get the current temperature with context.
+                Use the weather MCP tool to get the current temperature.
                 Do not answer from memory.
                What is the weather in Bengaluru?
+               What is the weather in Delhi?
+               What is the weather in Madrid?
+               What is the weather in SunnyVale?
                 """;
             String response = chatClient.prompt(prompt)
                     .toolCallbacks(mcpToolProvider)
